@@ -9,6 +9,10 @@
       url = "path:../.config/git/hooks/deny-fixme.sh";
     };
     home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager-unstable = {
+      flake = false;
+      url = "github:nix-community/home-manager";
+    };
     kmonad.url = "github:kmonad/kmonad?dir=nix";
     kmonad-config = {
       flake = false;
@@ -27,6 +31,7 @@
     git-checkout-remote,
     git-hook-deny-fixme,
     home-manager,
+    home-manager-unstable,
     kmonad,
     kmonad-config,
     nixpkgs,
@@ -177,8 +182,10 @@
                     config
                     git-checkout-remote
                     git-hook-deny-fixme
+                    home-manager-unstable
                     lib
                     pkgs
+                    pkgs-unstable
                     system
                     vscode-extensions
                     waybar-style;

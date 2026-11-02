@@ -2,8 +2,10 @@
   config,
   git-checkout-remote,
   git-hook-deny-fixme,
+  home-manager-unstable,
   lib,
   pkgs,
+  pkgs-unstable,
   system,
   vscode-extensions,
   waybar-style,
@@ -11,10 +13,16 @@
 }:
 
 let
+  home-manager-unstable-opencode =
+    { config, lib, pkgs, ... }@args:
+    import "${home-manager-unstable}/modules/programs/opencode.nix" (args // {
+        lib = import "${home-manager-unstable}/modules/lib/stdlib-extended.nix" lib;
+    });
   sway-config = import ./sway.nix { inherit lib pkgs; };
 in
 {
-  imports = [];
+  disabledModules = ["programs/opencode.nix"];
+  imports = [home-manager-unstable-opencode];
 
   # Enable unfree packages for the user
   nixpkgs.config.allowUnfree = true;
@@ -197,7 +205,29 @@ in
 
   # Opencode
   programs.opencode = {
+    cli = {
+      attention = {
+        notifications = true;
+        sound = true;
+      };
+      keybinds = {
+        input_buffer_end = "none";
+        input_buffer_home = "none";
+        input_line_end = "end";
+        input_line_home = "home";
+        input_select_buffer_end = "none";
+        input_select_buffer_home = "none";
+        input_select_line_end = "none";
+        input_select_line_home = "none";
+        messages_first = "none";
+        messages_last = "none";
+      };
+      prompt = {
+        paste = "full";
+      };
+    };
     enable = true;
+    package = pkgs-unstable.opencode;
     settings = {
       autoupdate = false;
       permission = {
