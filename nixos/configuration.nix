@@ -165,7 +165,7 @@
 
   # Blacklist eMudhra certs
   security.pki.caCertificateBlacklist = [
-    "emSign ECC Root CA - G3"
+    # "emSign ECC Root CA - G3"
     # NSS's label for Sectigo "AAA Certificate Services"
     "Comodo AAA Services root"
   ];
