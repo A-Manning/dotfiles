@@ -543,6 +543,10 @@ in
   # Zsh
   programs.zsh = {
   	enable = true;
+    history = {
+      saveNoDups = true;
+      size = 100000;
+    };
     initContent = ''
       setopt hist_ignore_space
 
