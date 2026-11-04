@@ -103,6 +103,83 @@
     # use the example session manager (no others are packaged yet so this is enabled by default,
     # no need to redefine it in your config for now)
     #media-session.enable = true;
+
+    # Audio output (sink) priorities.
+    # Higher priority.session = preferred default sink.
+    #
+    #   2600  Laptop headphone port (sink only exists while headphones are plugged in)
+    #   2500  Bluetooth (Sony WF-1000XM4; matches any bluez output)
+    #   2400  Monitor speakers on DisplayPort 3 (HDMI3)
+    #   2300  Other monitor speakers (only available while a monitor is connected)
+    #   2200  Laptop speakers (Ryzen HD Audio Controller Speaker)
+    #   2100  ThinkPad Thunderbolt 4 Dock headphone jack
+    #         (jack presence is not detectable, so it is kept below everything
+    #          else; pick it manually when dock headphones are used)
+    #
+    # HDMI/DP sinks with no monitor connected are "not available" and are
+    # never chosen automatically, regardless of priority.
+    #
+    # Note: the GPU audio card can expose its outputs under UCM names
+    # (HiFi__HDMI3__sink) or legacy names (hdmi-stereo-extra2 = HDMI3),
+    # depending on which card profile ALSA/UCM provides; rules cover both.
+    # The "~" patterns are prefix matches (trailing wildcard only).
+    wireplumber.extraConfig."51-audio-priorities" = {
+      "monitor.alsa.rules" = [
+        {
+          matches = [
+            { "node.name" = "alsa_output.pci-0000_c6_00.6.HiFi__Headphones__sink"; }
+          ];
+          actions."update-props"."priority.session" = 2600;
+        }
+        # All monitor outputs on the GPU card (any naming scheme)
+        {
+          matches = [
+            { "node.name" = "~alsa_output.pci-0000_c6_00.1."; }
+          ];
+          actions."update-props"."priority.session" = 2300;
+        }
+        # DisplayPort 3 monitor, UCM and legacy naming (later rules win)
+        {
+          matches = [
+            { "node.name" = "~alsa_output.pci-0000_c6_00.1.HiFi__HDMI3"; }
+          ];
+          actions."update-props"."priority.session" = 2400;
+        }
+        {
+          matches = [
+            { "node.name" = "~alsa_output.pci-0000_c6_00.1.hdmi-stereo-extra2"; }
+          ];
+          actions."update-props"."priority.session" = 2400;
+        }
+        {
+          matches = [
+            { "node.name" = "~alsa_output.pci-0000_c6_00.6.HiFi__Speaker"; }
+          ];
+          actions."update-props"."priority.session" = 2200;
+        }
+        # Fallback if the analog card ever loses its UCM profile too
+        {
+          matches = [
+            { "node.name" = "~alsa_output.pci-0000_c6_00.6.analog-stereo"; }
+          ];
+          actions."update-props"."priority.session" = 2200;
+        }
+        {
+          matches = [
+            { "node.name" = "~alsa_output.usb-Lenovo_ThinkPad_Thunderbolt_4_Dock_USB_Audio_"; }
+          ];
+          actions."update-props"."priority.session" = 2100;
+        }
+      ];
+      "monitor.bluez.rules" = [
+        {
+          matches = [
+            { "node.name" = "~bluez_output.*"; }
+          ];
+          actions."update-props"."priority.session" = 2500;
+        }
+      ];
+    };
   };
   services.pulseaudio.enable = false;
 
