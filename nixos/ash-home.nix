@@ -263,6 +263,17 @@ in
                 };
               };
             };
+            "moonshotai/kimi-k3.1-pro" = {
+              options = {
+                provider = {
+                  only = [
+                    "morph/fp8"
+                    # "wafer/us"
+                  ];
+                  allow_fallbacks = false;
+                };
+              };
+            };
             "xiaomi/mimo-v2.6-flash" = {
               options = {
                 provider = {
