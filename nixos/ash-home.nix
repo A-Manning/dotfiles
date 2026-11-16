@@ -392,6 +392,7 @@ in
       "rust-analyzer.inlayHints.parameterHints.enable" = false;
       "rust-analyzer.inlayHints.typeHints.enable" = false;
       "rust-analyzer.procMacro.enable" = false;
+      "rust-analyzer.server.path" = "/home/ash/.nix-profile/bin/rust-analyzer";
       # Some issues with fontconfig
       "typst-lsp.exportPdf" = "never";
       "window.customTitleBarVisibility" = "never";
