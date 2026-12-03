@@ -8,18 +8,13 @@
       flake = false;
       url = "path:../.config/git/hooks/deny-fixme.sh";
     };
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
-    home-manager-unstable = {
-      flake = false;
-      url = "github:nix-community/home-manager";
-    };
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     kmonad.url = "github:kmonad/kmonad?dir=nix";
     kmonad-config = {
       flake = false;
       url = "path:../.config/kmonad/config.kbd";  
     };
-    nixpkgs.url = "github:NixOS/nixpkgs/release-26.05";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/release-26.11";
     vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
     waybar-style = {
       flake = false;
@@ -31,11 +26,9 @@
     git-checkout-remote,
     git-hook-deny-fixme,
     home-manager,
-    home-manager-unstable,
     kmonad,
     kmonad-config,
     nixpkgs,
-    nixpkgs-unstable,
     vscode-extensions,
     waybar-style,
     ...
@@ -47,10 +40,6 @@
           pkgs = import nixpkgs {
             inherit system;
             config = { allowUnfree = true; };
-          };
-          pkgs-unstable = import nixpkgs-unstable {
-            inherit system;
-            config = pkgs.config;
           };
           # set zen kernel from unstable
           # let myKernelPackages = pkgs-unstable.linuxPackages_zen;
@@ -154,14 +143,15 @@
               # package = myKernelPackages.nvidiaPackages.production;
               # Workaround:
               # - https://discourse.nixos.org/t/production-nvidia-failed-build-on-linux-7-2/79845/5
-              package = myKernelPackages.nvidiaPackages.mkDriver {
-                version = "595.99.02";
-                sha256_64bit = "sha256-6HR3lYv3YwcFSTJL1a1slI66btIQ5EAFs+/4SUD24ew=";
-                sha256_aarch64 = "sha256-CCqHZTN2KNOZ4yZp2rDcuRJp9pHfRw47k4m4dWnS/2w=";
-                openSha256 = "sha256-T36x/jx8yQ8l3LFp1rZIrTfcSwbGy8YSAvXOUSptpb4=";
-                settingsSha256 = "sha256-GYCcnxfKPrTCrsmd25sMyzfC5cqJQJx0c31haooyTYM=";
-                persistencedSha256 = "sha256-VyKtF/HdHPQrHHK6opSO69M72LmnGZtauuchj9uuje8=";
-              };
+              #
+              #package = myKernelPackages.nvidiaPackages.mkDriver {
+              #  version = "595.99.02";
+              #  sha256_64bit = "sha256-6HR3lYv3YwcFSTJL1a1slI66btIQ5EAFs+/4SUD24ew=";
+              #  sha256_aarch64 = "sha256-CCqHZTN2KNOZ4yZp2rDcuRJp9pHfRw47k4m4dWnS/2w=";
+              #  openSha256 = "sha256-T36x/jx8yQ8l3LFp1rZIrTfcSwbGy8YSAvXOUSptpb4=";
+              #  settingsSha256 = "sha256-GYCcnxfKPrTCrsmd25sMyzfC5cqJQJx0c31haooyTYM=";
+              #  persistencedSha256 = "sha256-VyKtF/HdHPQrHHK6opSO69M72LmnGZtauuchj9uuje8=";
+              #};
 
               prime = {
 		            # Make sure to use the correct Bus ID values for your system!
@@ -182,10 +172,8 @@
                     config
                     git-checkout-remote
                     git-hook-deny-fixme
-                    home-manager-unstable
                     lib
                     pkgs
-                    pkgs-unstable
                     system
                     vscode-extensions
                     waybar-style;

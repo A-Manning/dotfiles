@@ -2,10 +2,8 @@
   config,
   git-checkout-remote,
   git-hook-deny-fixme,
-  home-manager-unstable,
   lib,
   pkgs,
-  pkgs-unstable,
   system,
   vscode-extensions,
   waybar-style,
@@ -13,17 +11,9 @@
 }:
 
 let
-  home-manager-unstable-opencode =
-    { config, lib, pkgs, ... }@args:
-    import "${home-manager-unstable}/modules/programs/opencode.nix" (args // {
-        lib = import "${home-manager-unstable}/modules/lib/stdlib-extended.nix" lib;
-    });
   sway-config = import ./sway.nix { inherit lib pkgs; };
 in
 {
-  disabledModules = ["programs/opencode.nix"];
-  imports = [home-manager-unstable-opencode];
-
   # Enable unfree packages for the user
   nixpkgs.config.allowUnfree = true;
   # Enable CUDA support, needed for btop
@@ -124,6 +114,7 @@ in
 
   # Cursor
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     name = "Adwaita";
     package = pkgs.adwaita-icon-theme;
@@ -227,7 +218,6 @@ in
       };
     };
     enable = true;
-    package = pkgs-unstable.opencode;
     settings = {
       autoupdate = false;
       permission = {
