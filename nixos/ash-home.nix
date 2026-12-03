@@ -247,10 +247,10 @@ in
       provider = {
         openrouter = {
           models = {
-            "z-ai/glm-5.3" = {
+            "google/gemini-4-neon" = {
               options = {
                 provider = {
-                  only = ["sail-research/us"];
+                  only = ["google-vertex/global"];
                   allow_fallbacks = false;
                 };
               };
@@ -268,7 +268,7 @@ in
                 provider = {
                   only = [
                     "morph/fp8"
-                    # "wafer/us"
+                    "wafer/us"
                   ];
                   allow_fallbacks = false;
                 };
@@ -286,6 +286,14 @@ in
               options = {
                 provider = {
                   only = ["deepinfra/fp8"];
+                  allow_fallbacks = false;
+                };
+              };
+            };
+            "z-ai/glm-5.3" = {
+              options = {
+                provider = {
+                  only = ["sail-research/us"];
                   allow_fallbacks = false;
                 };
               };
