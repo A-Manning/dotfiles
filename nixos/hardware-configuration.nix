@@ -4,7 +4,6 @@
 {
   config,
   lib,
-  pkgs,
   modulesPath,
   ...
 }:
@@ -13,41 +12,49 @@
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
-  boot.initrd.availableKernelModules = [
-    "nvme"
-    "xhci_pci"
-    "thunderbolt"
-    "usb_storage"
-    "sd_mod"
-    "rtsx_pci_sdmmc"
-  ];
-  boot.initrd.kernelModules = [ "nvidia" ];
-  boot.kernelModules = [ "kvm-amd" ];
-
-  fileSystems."/" = {
-    device = "/dev/disk/by-uuid/b1feae87-b45a-4bcb-9372-16a8d99d2aeb";
-    fsType = "ext4";
+  boot = {
+    initrd = {
+      availableKernelModules = [
+        "nvme"
+        "xhci_pci"
+        "thunderbolt"
+        "usb_storage"
+        "sd_mod"
+        "rtsx_pci_sdmmc"
+      ];
+      kernelModules = [ "nvidia" ];
+      luks.devices."luks-97c5296b-9991-49c6-afcc-fb0cfc8a2098".device =
+        "/dev/disk/by-uuid/97c5296b-9991-49c6-afcc-fb0cfc8a2098";
+    };
+    kernelModules = [ "kvm-amd" ];
   };
 
-  boot.initrd.luks.devices."luks-97c5296b-9991-49c6-afcc-fb0cfc8a2098".device =
-    "/dev/disk/by-uuid/97c5296b-9991-49c6-afcc-fb0cfc8a2098";
+  fileSystems = {
+    "/" = {
+      device = "/dev/disk/by-uuid/b1feae87-b45a-4bcb-9372-16a8d99d2aeb";
+      fsType = "ext4";
+    };
 
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/CAC4-78A2";
-    fsType = "vfat";
+    "/boot" = {
+      device = "/dev/disk/by-uuid/CAC4-78A2";
+      fsType = "vfat";
+    };
   };
+
+  hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+
+  networking = {
+    # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
+    # (the default) this is the recommended approach. When using systemd-networkd it's
+    # still possible to use this option, but it's recommended to use it in conjunction
+    # with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
+    useDHCP = lib.mkDefault true;
+    #interfaces.wlp3s0.useDHCP = lib.mkDefault true;
+  };
+
+  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 
   swapDevices = [
     { device = "/dev/disk/by-uuid/a6a5d3d0-e357-4361-9780-c2c0bcbb9cea"; }
   ];
-
-  # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
-  # (the default) this is the recommended approach. When using systemd-networkd it's
-  # still possible to use this option, but it's recommended to use it in conjunction
-  # with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
-  networking.useDHCP = lib.mkDefault true;
-  # networking.interfaces.wlp3s0.useDHCP = lib.mkDefault true;
-
-  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }

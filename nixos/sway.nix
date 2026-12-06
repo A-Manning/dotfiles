@@ -13,12 +13,12 @@
         dark-trans = "#11111144";
         darker-trans = "#11111188";
         green = "#00ff00";
-        green-dim = "#008800";
+        #green-dim = "#008800";
         light-grey = "#888888";
-        grey = "#333333";
+        #grey = "#333333";
         magenta = "#ff00ff";
-        # should not occur unless something has gone wrong!
-        red = "#ff0000";
+        #should not occur unless something has gone wrong!
+        #red = "#ff0000";
         trans = "#00000000";
 
       in
