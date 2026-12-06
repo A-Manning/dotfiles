@@ -202,22 +202,24 @@ in
         sound = true;
       };
       keybinds = {
-        input_buffer_end = "none";
-        input_buffer_home = "none";
-        input_line_end = "end";
-        input_line_home = "home";
-        input_select_buffer_end = "none";
-        input_select_buffer_home = "none";
-        input_select_line_end = "none";
-        input_select_line_home = "none";
-        messages_first = "none";
-        messages_last = "none";
+        "input.buffer.end" = "none";
+        "input.buffer.home" = "none";
+        "input.line.end" = "end";
+        "input.line.home" = "home";
+        "input.select.buffer.end" = "none";
+        "input.select.buffer.home" = "none";
+        "input.select.line.end" = "none";
+        "input.select.line.home" = "none";
+        "session.first" = "none";
+        "session.last" = "none";
       };
       prompt = {
         paste = "full";
       };
+      terminal.copy = "manual";
     };
     enable = true;
+    mutableSettings  = true;
     settings = {
       autoupdate = false;
       permission = {
@@ -286,6 +288,15 @@ in
                   only = ["sail-research/us"];
                   allow_fallbacks = false;
                 };
+              };
+            };
+          };
+        };
+        vercel = {
+          models = {
+            "moonshotai/kimi-k3.1-pro" = {
+              options = {
+                order = ["token-pass"];
               };
             };
           };
@@ -512,11 +523,6 @@ in
         font = wezterm.font 'Fira Mono',
         hide_tab_bar_if_only_one_tab = true,
         keys = {
-          {
-            key = 'C',
-            mods = 'CTRL',
-            action = wezterm.action.CopyTo 'Clipboard'
-          },
           {
             key = 'C',
             mods = 'SHIFT|CTRL',
