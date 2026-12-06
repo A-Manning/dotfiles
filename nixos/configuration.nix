@@ -5,10 +5,10 @@
 { config, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+  ];
 
   # blacklist noveau so that the proprietary drivers can be used instead
   boot.blacklistedKernelModules = [ "nouveau" ];
@@ -30,11 +30,16 @@
   };
 
   # Enable swap on luks
-  boot.initrd.luks.devices."luks-032c699d-1f9f-43b0-bc40-a19552cf37fc".device = "/dev/disk/by-uuid/032c699d-1f9f-43b0-bc40-a19552cf37fc";
-  boot.initrd.luks.devices."luks-032c699d-1f9f-43b0-bc40-a19552cf37fc".keyFile = "/crypto_keyfile.bin";
+  boot.initrd.luks.devices."luks-032c699d-1f9f-43b0-bc40-a19552cf37fc".device =
+    "/dev/disk/by-uuid/032c699d-1f9f-43b0-bc40-a19552cf37fc";
+  boot.initrd.luks.devices."luks-032c699d-1f9f-43b0-bc40-a19552cf37fc".keyFile =
+    "/crypto_keyfile.bin";
 
   # Enable support for exFAT, NTFS
-  boot.supportedFilesystems = [ "exfat" "ntfs" ];
+  boot.supportedFilesystems = [
+    "exfat"
+    "ntfs"
+  ];
 
   networking.hostName = "ash-thinkpad-p16v"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -206,19 +211,22 @@
   };
 
   # Enable Flakes
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
   # Required in order to enable sway in home-manager
   security.polkit.enable = true;
-  
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-  #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-  #  wget
+    #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    #  wget
   ];
 
   # Enable programs
@@ -231,7 +239,7 @@
     wrapperFeatures.gtk = true;
   };
   programs.zsh.enable = true;
-  
+
   # Some need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;

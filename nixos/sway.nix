@@ -21,35 +21,36 @@
         red = "#ff0000";
         trans = "#00000000";
 
-      in {
-      focused = {
-        background = dark-trans;
-        border = green;
-        childBorder = green;
-        indicator = magenta;
-        text = green;
+      in
+      {
+        focused = {
+          background = dark-trans;
+          border = green;
+          childBorder = green;
+          indicator = magenta;
+          text = green;
+        };
+        focusedInactive = {
+          #5f676a
+          background = dark-trans;
+          #333333
+          border = cyan;
+          #5f676a
+          childBorder = cyan;
+          #484e50
+          indicator = trans;
+          #ffffff
+          text = cyan;
+        };
+        unfocused = {
+          background = darker-trans;
+          border = cyan;
+          # 222222
+          childBorder = trans;
+          indicator = trans;
+          text = light-grey;
+        };
       };
-      focusedInactive = {
-        #5f676a
-        background = dark-trans;
-        #333333 
-        border = cyan;
-        #5f676a
-        childBorder = cyan;
-        #484e50
-        indicator = trans;
-        #ffffff
-        text = cyan;
-      };
-      unfocused = {
-        background = darker-trans;
-        border = cyan;
-        # 222222
-        childBorder = trans;
-        indicator = trans;
-        text = light-grey;
-      };
-    };
     floating.criteria = [
       { title = "Calculator"; }
     ];
@@ -84,8 +85,8 @@
         # Change focus
         "${mod}+j" = "focus left";
         "${mod}+k" = "focus down";
-        "${mod}+i" =  "focus up";
-        "${mod}+l" =  "focus right";
+        "${mod}+i" = "focus up";
+        "${mod}+l" = "focus right";
         # move focused window
         "${sup}+j" = "move left";
         "${sup}+k" = "move down";
@@ -159,19 +160,17 @@
         # Mute key
         "XF86AudioMute" = "exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
         # Volume down
-        "XF86AudioLowerVolume" =
-          "exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
+        "XF86AudioLowerVolume" = "exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
         # Volume up
-        "XF86AudioRaiseVolume" =
-          "exec wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+";
+        "XF86AudioRaiseVolume" = "exec wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+";
         # Brightness down
         "XF86MonBrightnessDown" = "exec lightctl down";
         # Brightness down
         "XF86MonBrightnessUp" = "exec lightctl up";
       };
     output =
-      let bg-path =
-        "~/Pictures/wallpapers/nix-wallpaper-nineish-solarized-dark.png";
+      let
+        bg-path = "~/Pictures/wallpapers/nix-wallpaper-nineish-solarized-dark.png";
       in
       {
         eDP-1 = {
@@ -188,13 +187,15 @@
           bg = bg-path + " fill";
           scale = "1.5";
         };
-    };
+      };
     startup = [
       # xdg-desktop-portal-gnome is broken, do not use
       # see https://bbs.archlinux.org/viewtopic.php?id=285590
       # { command = "systemctl --user mask xdg-desktop-portal-gnome"; }
       { command = "systemctl --user import-environment XDG_SESSION_TYPE XDG_CURRENT_DESKTOP"; }
-      { command = "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway"; }
+      {
+        command = "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway";
+      }
       { command = "nm-applet"; }
       { command = "avizo-service"; }
       { command = "swaync"; }
@@ -203,7 +204,12 @@
     window = {
       border = 1;
       commands = [
-        { criteria = { class = "^.*"; }; command = "border pixel 1"; }
+        {
+          criteria = {
+            class = "^.*";
+          };
+          command = "border pixel 1";
+        }
       ];
       # hideEdgeBorders = "--i3 smart";
       titlebar = false;

@@ -36,19 +36,19 @@ in
       size = 24;
     };
     gtk3.extraConfig = {
-      gtk-application-prefer-dark-theme=1;
+      gtk-application-prefer-dark-theme = 1;
     };
     gtk4 = {
       extraConfig = {
-        gtk-application-prefer-dark-theme=1;
+        gtk-application-prefer-dark-theme = 1;
       };
       theme = null;
     };
     /*
-    iconTheme = {
-      name = "Adwaita";
-      package = pkgs.gnome.adwaita-icon-theme;
-    };
+      iconTheme = {
+        name = "Adwaita";
+        package = pkgs.gnome.adwaita-icon-theme;
+      };
     */
     theme = {
       name = "Adwaita-dark";
@@ -151,7 +151,10 @@ in
       pre-commit = git-hook-deny-fixme;
     };
     includes = [
-      { condition = "gitdir:~/Dev/"; path = "~/Dev/.gitconfig"; }
+      {
+        condition = "gitdir:~/Dev/";
+        path = "~/Dev/.gitconfig";
+      }
     ];
     settings = {
       alias = {
@@ -178,10 +181,10 @@ in
   # Micro
   programs.micro.enable = true;
   programs.micro.settings = {
-  	colorscheme = "dukeubuntu-tc";
-  	eofnewline = false;
-  	fastdirty = true;
-  	tabstospaces = true;
+    colorscheme = "dukeubuntu-tc";
+    eofnewline = false;
+    fastdirty = true;
+    tabstospaces = true;
   };
 
   # Nushell
@@ -222,7 +225,7 @@ in
       terminal.copy = "manual";
     };
     enable = true;
-    mutableSettings  = true;
+    mutableSettings = true;
     settings = {
       autoupdate = false;
       permissions = [
@@ -262,7 +265,7 @@ in
             "google/gemini-4-neon" = {
               options = {
                 provider = {
-                  only = ["google-vertex/global"];
+                  only = [ "google-vertex/global" ];
                   allow_fallbacks = false;
                 };
               };
@@ -270,7 +273,7 @@ in
             "moonshotai/kimi-k3" = {
               options = {
                 provider = {
-                  only = ["wafer/us"];
+                  only = [ "wafer/us" ];
                   allow_fallbacks = false;
                 };
               };
@@ -289,7 +292,7 @@ in
             "xiaomi/mimo-v2.6-flash" = {
               options = {
                 provider = {
-                  only = ["deepinfra/fp8"];
+                  only = [ "deepinfra/fp8" ];
                   allow_fallbacks = false;
                 };
               };
@@ -297,7 +300,7 @@ in
             "xiaomi/mimo-v2.6-pro" = {
               options = {
                 provider = {
-                  only = ["deepinfra/fp8"];
+                  only = [ "deepinfra/fp8" ];
                   allow_fallbacks = false;
                 };
               };
@@ -305,7 +308,7 @@ in
             "z-ai/glm-5.3" = {
               options = {
                 provider = {
-                  only = ["sail-research/us"];
+                  only = [ "sail-research/us" ];
                   allow_fallbacks = false;
                 };
               };
@@ -316,7 +319,7 @@ in
           models = {
             "moonshotai/kimi-k3.1-pro" = {
               options = {
-                order = ["token-pass"];
+                order = [ "token-pass" ];
               };
             };
           };
@@ -329,9 +332,10 @@ in
   programs.vscodium = {
     enable = true;
     profiles.default.extensions =
-      let vscode-marketplace =
-        vscode-extensions.extensions.${system}.vscode-marketplace;
-      in [
+      let
+        vscode-marketplace = vscode-extensions.extensions.${system}.vscode-marketplace;
+      in
+      [
         vscode-marketplace."2gua".rainbow-brackets
         vscode-marketplace.alefragnani.bookmarks
         vscode-marketplace.bbenoist.nix
@@ -410,8 +414,7 @@ in
     ];
     mutableExtensionsDir = false;
     profiles.default.userSettings = {
-      "editor.fontFamily" =
-        "'Fira Code', 'Font Awesome 6 Free', 'FiraCode Nerd Font'";
+      "editor.fontFamily" = "'Fira Code', 'Font Awesome 6 Free', 'FiraCode Nerd Font'";
       "editor.fontLigatures" = true;
       "editor.fontSize" = 16;
       "editor.rulers" = [ 79 ];
@@ -578,7 +581,7 @@ in
 
   # Zsh
   programs.zsh = {
-  	enable = true;
+    enable = true;
     history = {
       saveNoDups = true;
       size = 100000;
@@ -603,9 +606,12 @@ in
     };
   };
   programs.zsh.oh-my-zsh = {
-  	enable = true;
-  	plugins = [ "git" "per-directory-history" ];
-  	theme = "robbyrussell";
+    enable = true;
+    plugins = [
+      "git"
+      "per-directory-history"
+    ];
+    theme = "robbyrussell";
   };
 
   qt = {
@@ -647,81 +653,84 @@ in
 
     kanshi = {
       enable = true;
-      settings = let
-        # Get the output name for the BenQ RD280U
-        get_benq_output_name_cmd =
-          "swaymsg -t get_outputs --raw | " +
-          "jq '.[] | " +
-          "select((.make == \"BNQ BenQ\") and (.model == \"RD280U\")) | " +
-          ".name'";
-        # Move workspace to output
-        move_workspace_cmd = workspace: output:
-          "swaymsg '[workspace=\"^${workspace}$\"]' move workspace to output ${output}";
-        # Move workspace to BenQ RD280U
-        move_workspace_benq_cmd = workspace:
-          "BENQ_OUTPUT_NAME=$(${get_benq_output_name_cmd}); " +
-          move_workspace_cmd workspace "$BENQ_OUTPUT_NAME";
-      in [
-        {
-          profile.name = "docked";
-          profile.exec = [
-            (move_workspace_benq_cmd "1")
-            (move_workspace_benq_cmd "2")
-            (move_workspace_benq_cmd "3")
-            (move_workspace_benq_cmd "4")
-            (move_workspace_benq_cmd "5")
-          ];
-          profile.outputs = [
-            {
-              criteria = "eDP-1";
-              status = "enable";
-            }
-            {
-              criteria = "BNQ BenQ RD280U PBR0002701Q";
-              position = "1920,0";
-              scale = 1.5;
-              status = "enable";
-            }
-            {
-              criteria = "AOC U28P2G6B PDRMAJA003160";
-              position = "4480,0";
-              scale = 1.5;
-              status = "disable";
-            }
-          ];
-        }
-        {
-          profile.name = "docked-single";
-          profile.exec = [
-            (move_workspace_benq_cmd "1")
-            (move_workspace_benq_cmd "2")
-            (move_workspace_benq_cmd "3")
-            (move_workspace_benq_cmd "4")
-            (move_workspace_benq_cmd "5")
-          ];
-          profile.outputs = [
-            {
-              criteria = "eDP-1";
-              status = "enable";
-            }
-            {
-              criteria = "BNQ BenQ RD280U PBR0002701Q";
-              position = "1920,0";
-              scale = 1.5;
-              status = "enable";
-            }
-          ];
-        }
-        {
-          profile.name = "undocked";
-          profile.outputs = [
-            {
-              criteria = "eDP-1";
-              status = "enable";
-            }
-          ];
-        }
-      ];
+      settings =
+        let
+          # Get the output name for the BenQ RD280U
+          get_benq_output_name_cmd =
+            "swaymsg -t get_outputs --raw | "
+            + "jq '.[] | "
+            + "select((.make == \"BNQ BenQ\") and (.model == \"RD280U\")) | "
+            + ".name'";
+          # Move workspace to output
+          move_workspace_cmd =
+            workspace: output: "swaymsg '[workspace=\"^${workspace}$\"]' move workspace to output ${output}";
+          # Move workspace to BenQ RD280U
+          move_workspace_benq_cmd =
+            workspace:
+            "BENQ_OUTPUT_NAME=$(${get_benq_output_name_cmd}); "
+            + move_workspace_cmd workspace "$BENQ_OUTPUT_NAME";
+        in
+        [
+          {
+            profile.name = "docked";
+            profile.exec = [
+              (move_workspace_benq_cmd "1")
+              (move_workspace_benq_cmd "2")
+              (move_workspace_benq_cmd "3")
+              (move_workspace_benq_cmd "4")
+              (move_workspace_benq_cmd "5")
+            ];
+            profile.outputs = [
+              {
+                criteria = "eDP-1";
+                status = "enable";
+              }
+              {
+                criteria = "BNQ BenQ RD280U PBR0002701Q";
+                position = "1920,0";
+                scale = 1.5;
+                status = "enable";
+              }
+              {
+                criteria = "AOC U28P2G6B PDRMAJA003160";
+                position = "4480,0";
+                scale = 1.5;
+                status = "disable";
+              }
+            ];
+          }
+          {
+            profile.name = "docked-single";
+            profile.exec = [
+              (move_workspace_benq_cmd "1")
+              (move_workspace_benq_cmd "2")
+              (move_workspace_benq_cmd "3")
+              (move_workspace_benq_cmd "4")
+              (move_workspace_benq_cmd "5")
+            ];
+            profile.outputs = [
+              {
+                criteria = "eDP-1";
+                status = "enable";
+              }
+              {
+                criteria = "BNQ BenQ RD280U PBR0002701Q";
+                position = "1920,0";
+                scale = 1.5;
+                status = "enable";
+              }
+            ];
+          }
+          {
+            profile.name = "undocked";
+            profile.outputs = [
+              {
+                criteria = "eDP-1";
+                status = "enable";
+              }
+            ];
+          }
+        ];
     };
 
     # Direnv wrapper
