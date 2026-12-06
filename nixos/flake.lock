@@ -144,8 +144,7 @@
         "kmonad": "kmonad",
         "kmonad-config": "kmonad-config",
         "nixpkgs": "nixpkgs_3",
-        "vscode-extensions": "vscode-extensions",
-        "waybar-style": "waybar-style"
+        "vscode-extensions": "vscode-extensions"
       }
     },
     "vscode-extensions": {
@@ -165,18 +164,6 @@
         "repo": "nix-vscode-extensions",
         "type": "github"
       }
-    },
-    "waybar-style": {
-      "flake": false,
-      "locked": {
-        "path": "./waybar-style.css",
-        "type": "path"
-      },
-      "original": {
-        "path": "./waybar-style.css",
-        "type": "path"
-      },
-      "parent": []
     }
   },
   "root": "root",
