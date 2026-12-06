@@ -69,7 +69,6 @@ in
     font-awesome
     font-awesome_5
     font-awesome_6
-    git
     gocryptfs
     google-chrome
     htop
@@ -86,13 +85,12 @@ in
     noto-fonts
     noto-fonts-cjk-sans
     noto-fonts-cjk-serif
-    nushell
-    oh-my-zsh
     # needed in order for gpg keygen to work, see
     # https://discourse.nixos.org/t/cant-get-gnupg-to-work-no-pinentry/15373/36
     pinentry-curses
     pwvucontrol
     qbittorrent
+    ripgrep
     rustup
     sshfs
     swaynotificationcenter
@@ -102,9 +100,6 @@ in
     typstyle
     udiskie
     unzip
-    vscodium
-    waybar
-    wezterm
     wlr-randr
     wmenu
     wttrbar
@@ -196,6 +191,14 @@ in
 
   # Opencode
   programs.opencode = {
+    context = ''
+      # Searching
+
+      For file-content searches, use the built-in `grep` tool or ripgrep
+      (`rg`) with its default ignore handling. Do not invoke GNU `grep`,
+      `egrep`, or `fgrep`. Respect `.gitignore` and `.git/info/exclude`;
+      do not disable ignore rules unless explicitly requested.
+    '';
     cli = {
       attention = {
         notifications = true;
@@ -222,6 +225,23 @@ in
     mutableSettings  = true;
     settings = {
       autoupdate = false;
+      permissions = [
+        {
+          action = "shell";
+          resource = "grep *";
+          effect = "deny";
+        }
+        {
+          action = "shell";
+          resource = "egrep *";
+          effect = "deny";
+        }
+        {
+          action = "shell";
+          resource = "fgrep *";
+          effect = "deny";
+        }
+      ];
       permission = {
         "*" = "ask";
         edit = {
