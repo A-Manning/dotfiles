@@ -25,12 +25,31 @@
       terminal.copy = "manual";
     };
     context = ''
+      # Command-line tools
+
+      When you need a command-line tool, first check whether a suitable
+      integration or MCP tool is already available. Otherwise, check for the
+      executable with `command -v <tool>`. If it is unavailable, use
+      `nix-shell -p <package> --run '<command>'` to run it in a temporary
+      environment instead of installing it permanently. For example, use
+      `nix-shell -p gh --run 'gh pr view ...'` to run GitHub CLI.
+
+      # Editing
+
+      Discuss changes with me before making any changes yourself.
+
       # Searching
 
       For file-content searches, use the built-in `grep` tool or ripgrep
       (`rg`) with its default ignore handling. Do not invoke GNU `grep`,
       `egrep`, or `fgrep`. Respect `.gitignore` and `.git/info/exclude`;
       do not disable ignore rules unless explicitly requested.
+
+      # Testing
+
+      Be conservative when adding unit tests.
+      Do not run integration tests yourself, I will run them on a VPS and share
+      the output.
     '';
     enable = true;
     mutableSettings = true;
@@ -162,6 +181,10 @@
         };
       };
       update = "disable";
+    };
+    validateFiles = {
+      cli = true;
+      config = true;
     };
   };
 }
