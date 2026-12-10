@@ -1,4 +1,5 @@
 {
+  pkgs,
   system,
   vscode-extensions,
   ...
@@ -11,7 +12,14 @@
     profiles.default = {
       extensions =
         let
-          vscode-marketplace = vscode-extensions.extensions.${system}.vscode-marketplace;
+          inherit (vscode-extensions.extensions.${system}) open-vsx vscode-marketplace;
+          rust-analyzer = open-vsx.rust-lang.rust-analyzer.override (old: {
+            mktplcRef = old.mktplcRef // { version = "0.4.3114"; };
+            vsix = pkgs.fetchurl {
+              url = "https://open-vsx.org/api/rust-lang/rust-analyzer/linux-x64/0.4.3114/file/rust-lang.rust-analyzer-0.4.3114@linux-x64.vsix";
+              sha256 = "91c6a3129e2ca58fcdae815fe1a285af331befbf353ef0fd111d1f6fa13af3d1";
+            };
+          });
         in
         [
           vscode-marketplace."2gua".rainbow-brackets
@@ -24,7 +32,7 @@
           vscode-marketplace.max-ss.cyberpunk
           vscode-marketplace.myriad-dreamin.tinymist
           vscode-marketplace.peterj.proto
-          vscode-marketplace.rust-lang.rust-analyzer
+          rust-analyzer
           vscode-marketplace.tamasfe.even-better-toml
           vscode-marketplace.thenuprojectcontributors.vscode-nushell-lang
           vscode-marketplace.tomoki1207.pdf
