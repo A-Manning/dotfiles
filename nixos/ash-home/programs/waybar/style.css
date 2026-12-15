@@ -93,7 +93,7 @@ tooltip {
 }
 
 #battery {
-  font-family: "FiraCode Nerd Font";
+  font-family: "FiraCode Nerd Font", "Font Awesome 6 Free";
 }
 
 #battery.charging.critical, #battery.discharging.critical {

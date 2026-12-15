@@ -24,6 +24,7 @@
 
     # Enable support for exFAT, NTFS
     supportedFilesystems = [
+      "apfs"
       "exfat"
       "ntfs"
     ];
