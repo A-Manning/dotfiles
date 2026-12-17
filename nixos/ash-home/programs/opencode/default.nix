@@ -6,6 +6,9 @@
       attention = {
         notifications = true;
         sound = true;
+        sounds = {
+          permission = "${./you-suffer.mp3}";
+        };
       };
       keybinds = {
         "input.buffer.end" = "none";

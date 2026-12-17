@@ -8,7 +8,7 @@
 
 {
   imports = [
-    ./opencode.nix
+    ./opencode
     ./vscodium.nix
     ./waybar
   ];
