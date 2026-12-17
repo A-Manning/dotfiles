@@ -15,6 +15,7 @@
       url = "path:../.config/kmonad/config.kbd";
     };
     nixpkgs.url = "github:NixOS/nixpkgs/release-26.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
   };
   outputs =
@@ -25,6 +26,7 @@
       kmonad,
       kmonad-config,
       nixpkgs,
+      nixpkgs-unstable,
       vscode-extensions,
       ...
     }:
@@ -47,6 +49,7 @@
             system
             vscode-extensions
             ;
+          pkgs-unstable = nixpkgs-unstable.legacyPackages.${system};
         };
       };
     };

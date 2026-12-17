@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, pkgs-unstable, ... }:
 
 {
   programs.opencode = {
@@ -53,6 +53,7 @@
     '';
     enable = true;
     mutableSettings = true;
+    package = pkgs-unstable.opencode;
     settings = {
       permissions = [
         {

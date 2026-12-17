@@ -4,6 +4,7 @@
   git-hook-deny-fixme,
   home-manager,
   pkgs,
+  pkgs-unstable,
   system,
   vscode-extensions,
   ...
@@ -88,6 +89,7 @@
       inherit
         git-checkout-remote
         git-hook-deny-fixme
+        pkgs-unstable
         system
         vscode-extensions
         ;
