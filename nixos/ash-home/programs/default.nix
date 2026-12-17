@@ -148,6 +148,16 @@
       };
       initContent = ''
         setopt hist_ignore_space
+        # Set shell options
+        set_opts=(
+          hist_ignore_dups hist_ignore_space hist_save_no_dups
+          share_history no_append_history no_extended_history no_hist_expire_dups_first
+          no_hist_find_no_dups no_hist_ignore_all_dups
+        )
+        for opt in "''${set_opts[@]}"; do
+          setopt "$opt"
+        done
+        unset opt set_opts
 
         # un-alias unwanted aliases from oh-my-zsh's git plugin
         unalias gsta
